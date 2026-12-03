@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/grosser/kubectl-trigger-map/pkg/triggermap"
+	"github.com/grosser/kubectl-trigger_map/pkg/triggermap"
 )
 
 // test injection point to enable test coverage of exit behavior

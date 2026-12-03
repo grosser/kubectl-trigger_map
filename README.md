@@ -9,7 +9,7 @@ update MAP + trigger:
 ## Usage
 
 ```
-kubectl-trigger_map [options] <policy-name>
+kubectl trigger-map foo --context bar [options] <policy-name>
 
   <apiVersion>/<kind> <namespace>/<name> PATCHED|ERROR <message>
 
@@ -25,15 +25,11 @@ Options:
 - `--yes` skip the confirmation prompt
 - `--json` print results as a json array
 
-Since the tool runs as `kubectl-trigger_map`, it also works as a kubectl plugin:
-`kubectl trigger-map foo --context bar --as x --as-group y`.
-
 ## Install
 
 ```sh
-# install to ~/.local/bin, then rename so kubectl finds it as `kubectl trigger-map` (needs the underscore)
-GOBIN=~/.local/bin go install github.com/grosser/kubectl-trigger-map@latest
-mv ~/.local/bin/kubectl-trigger-map ~/.local/bin/kubectl-trigger_map
+# install to ~/.local/bin
+GOBIN=~/.local/bin go install github.com/grosser/kubectl-trigger_map@latest
 ```
 
 Make sure `~/.local/bin` is in your `PATH`.

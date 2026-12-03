@@ -1,4 +1,4 @@
-module github.com/grosser/kubectl-trigger-map
+module github.com/grosser/kubectl-trigger_map
 
 go 1.26
 

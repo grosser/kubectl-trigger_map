@@ -1,7 +1,7 @@
 package main
 
 import (
-	"github.com/grosser/kubectl-trigger-map/pkg/triggermap"
+	"github.com/grosser/kubectl-trigger_map/pkg/triggermap"
 	. "github.com/onsi/ginkgo"
 	. "github.com/onsi/gomega"
 )
