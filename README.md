@@ -1,16 +1,12 @@
 # kubectl-trigger_map
 
-kubectl plugin that triggers a MutatingAdmissionPolicy against every object it
-matches, so updating a MAP can be verified against the whole cluster: all
-objects get patched back into a consistent state and breakage shows up as
-errors.
+kubectl plugin that triggers a MutatingAdmissionPolicy against every object it matches
 
-For each binding of the policy it lists all matching objects (resource rules,
-objectSelector and namespaceSelector are evaluated client-side, label selectors
-are pushed down to the apiserver, matchConditions are evaluated with the same
-CEL environment the apiserver uses) and sends a no-op patch to each object.
-The patch changes nothing, but the request runs through real admission, so the
-policy re-applies its mutations.
+update MAP + trigger:
+- all objects get patched back into a consistent state
+- any breakage shows up as errors instantly
+
+## Usage
 
 ```
 kubectl-trigger_map [options] <policy-name>
@@ -31,6 +27,25 @@ Options:
 
 Since the tool runs as `kubectl-trigger_map`, it also works as a kubectl plugin:
 `kubectl trigger-map foo --context bar --as x --as-group y`.
+
+## Install
+
+```sh
+# install to ~/.local/bin, then rename so kubectl finds it as `kubectl trigger-map` (needs the underscore)
+GOBIN=~/.local/bin go install github.com/grosser/kubectl-trigger-map@latest
+mv ~/.local/bin/kubectl-trigger-map ~/.local/bin/kubectl-trigger_map
+```
+
+Make sure `~/.local/bin` is in your `PATH`.
+
+## Matching
+
+For each binding of the policy it lists all matching objects (resource rules,
+objectSelector and namespaceSelector are evaluated client-side, label selectors
+are pushed down to the apiserver, matchConditions are evaluated with the same
+CEL environment the apiserver uses) and sends a no-op patch to each object.
+The patch changes nothing, but the request runs through real admission, so the
+policy re-applies its mutations.
 
 ## Build
 
